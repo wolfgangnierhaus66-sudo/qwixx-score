@@ -1,0 +1,136 @@
+:root {
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #111827;
+  color: #f9fafb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+main {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(20px, env(safe-area-inset-bottom));
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+h1 { margin: 0; letter-spacing: .12em; }
+h2 { margin: 0 0 8px; font-size: 1rem; }
+
+button {
+  border: 0;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button.secondary { background: #374151; }
+
+.color-row {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr)) 48px;
+  gap: 4px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.number {
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 0;
+  border: 2px solid rgba(255,255,255,.65);
+  border-radius: 8px;
+  background: var(--row-color);
+  color: white;
+  font-size: clamp(.72rem, 3.2vw, 1.05rem);
+  text-shadow: 0 1px 2px #000;
+}
+
+.number.lock {
+  border-radius: 50%;
+  border-style: double;
+  border-width: 4px;
+}
+
+.number.marked {
+  background: #f9fafb;
+  color: #111827;
+  text-decoration: line-through;
+  text-shadow: none;
+  box-shadow: inset 0 0 0 3px var(--row-color);
+}
+
+.row-score {
+  text-align: center;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #374151;
+}
+
+.penalty-buttons { display: flex; gap: 6px; }
+
+.penalty {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: #374151;
+}
+
+.penalty.marked { background: #dc2626; }
+
+.totals {
+  display: grid;
+  gap: 5px;
+  min-width: 92px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.totals div { display: flex; justify-content: space-between; gap: 12px; }
+.grand-total { color: #fbbf24; font-size: 1.15rem; }
+
+dialog {
+  border: 1px solid #4b5563;
+  border-radius: 14px;
+  background: #1f2937;
+  color: #f9fafb;
+  padding: 20px;
+  max-width: calc(100% - 32px);
+}
+
+dialog::backdrop { background: rgba(0,0,0,.7); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+@media (max-width: 430px) {
+  main { padding-left: 6px; padding-right: 6px; }
+  .color-row { gap: 2px; }
+  .number { border-radius: 6px; }
+  .summary { grid-template-columns: 1fr; }
+  .totals { width: 100%; }
+}

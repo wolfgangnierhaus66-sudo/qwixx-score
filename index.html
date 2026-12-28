@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>QUIXX Score Sheet</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>QUIXX</h1>
+      <button id="reset-button" type="button" class="secondary">New game</button>
+    </header>
+
+    <section id="score-sheet" aria-label="QWIXX score sheet"></section>
+
+    <section class="summary">
+      <div class="penalties">
+        <h2>Misses</h2>
+        <div id="penalty-buttons" class="penalty-buttons" aria-label="Misses"></div>
+      </div>
+      <div class="totals">
+        <div><span>Colors</span><strong id="color-total">0</strong></div>
+        <div><span>Misses</span><strong id="penalty-total">0</strong></div>
+        <div class="grand-total"><span>Total</span><strong id="grand-total">0</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="reset-dialog">
+    <form method="dialog">
+      <h2>Start a new game?</h2>
+      <p>The current score sheet will be cleared.</p>
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary">Cancel</button>
+        <button id="confirm-reset" value="confirm">New game</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

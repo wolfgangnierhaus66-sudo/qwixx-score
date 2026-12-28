@@ -1,0 +1,9 @@
+{
+  "name": "QUIXX Score Sheet",
+  "short_name": "QUIXX",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#111827",
+  "description": "An offline-friendly QUIXX score sheet."
+}
