@@ -67,12 +67,19 @@ button.secondary { background: #374151; }
 }
 
 .number.lock {
-  /* The final tile is represented by a round, double-bordered lock tile. */
+  /* The final tile is represented by a round lock tile with a single outer border. */
   border-radius: 50%;
-  border-style: double;
-  border-width: 8px;
+  border-style: solid;
+  border-width: 4px;
   font-size: 1.15rem;
   transform: translateX(6px);
+}
+
+.number.lock.unavailable {
+  /* Render the inactive lock as a neutral/black glyph. */
+  border-color: #9ca3af;
+  filter: grayscale(1) brightness(.45);
+  opacity: 1;
 }
 
 .number.marked {
@@ -93,7 +100,7 @@ button.secondary { background: #374151; }
   top: 50%;
   width: 76%;
   height: 3px;
-  background: var(--row-color);
+  background: #777777;
   border-radius: 2px;
   pointer-events: none;
 }
