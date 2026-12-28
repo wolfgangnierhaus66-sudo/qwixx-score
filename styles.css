@@ -60,7 +60,7 @@ button.secondary { background: #374151; }
   border-radius: 8px;
   background: #fff;
   color: #000;
-  font-size: clamp(1.44rem, 6.4vw, 2.1rem);
+  font-size: clamp(1.08rem, 4.8vw, 1.575rem);
   text-shadow: none;
 }
 
