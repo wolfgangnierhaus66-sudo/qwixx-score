@@ -46,13 +46,15 @@ button.secondary { background: #374151; }
 
 .color-row {
   display: grid;
-  grid-template-columns: repeat(11, minmax(0, 1fr)) 48px;
-  gap: 4px;
+  grid-template-columns: repeat(11, minmax(0, 1fr)) 44px 36px;
+  gap: 3px;
   margin-bottom: 8px;
   align-items: center;
 }
 
 .number {
+  /* Base numbered tile: white face, row-specific outline and readable text. */
+  position: relative;
   aspect-ratio: 1;
   min-height: 0;
   padding: 0;
@@ -65,20 +67,55 @@ button.secondary { background: #374151; }
 }
 
 .number.lock {
+  /* The final tile is represented by a round, double-bordered lock tile. */
   border-radius: 50%;
   border-style: double;
   border-width: 8px;
+  font-size: 1.15rem;
+  transform: translateX(6px);
 }
 
 .number.marked {
+  /* A marked tile keeps its normal face and draws an X above the number. */
   background: #fff;
   color: #000;
-  text-decoration: line-through;
-  box-shadow: inset 0 0 0 2px var(--row-color);
+  text-decoration: none;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.number.marked::before,
+.number.marked::after {
+  /* Two rotated bars form the X while preserving the fixed tile outline. */
+  content: "";
+  position: absolute;
+  left: 12%;
+  top: 50%;
+  width: 76%;
+  height: 3px;
+  background: var(--row-color);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.number.marked::before { transform: rotate(45deg); }
+.number.marked::after { transform: rotate(-45deg); }
+
+.number.blocked-removal {
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.number.unavailable {
+  /* Passed/unavailable numbers are grey text only; the tile outline stays colored. */
+  background: #fff;
+  border-color: var(--row-color);
+  color: #c2c2c2;
+  opacity: 1;
 }
 
 .row-score {
-  text-align: center;
+  text-align: right;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -95,13 +132,39 @@ button.secondary { background: #374151; }
 .penalty-buttons { display: flex; gap: 6px; }
 
 .penalty {
+  position: relative;
   width: 44px;
   height: 44px;
   padding: 0;
-  background: #374151;
+  border: 3px solid #9ca3af;
+  border-radius: 8px;
+  background: #fff;
+  color: #c2c2c2;
+  font-size: 1.08rem;
+  font-weight: 700;
 }
 
-.penalty.marked { background: #dc2626; }
+.penalty.marked {
+  background: #fff;
+  color: #c2c2c2;
+  overflow: hidden;
+}
+
+.penalty.marked::before,
+.penalty.marked::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  top: 50%;
+  width: 76%;
+  height: 3px;
+  background: #000;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.penalty.marked::before { transform: rotate(45deg); }
+.penalty.marked::after { transform: rotate(-45deg); }
 
 .totals {
   display: grid;
@@ -111,8 +174,50 @@ button.secondary { background: #374151; }
   font-variant-numeric: tabular-nums;
 }
 
-.totals div { display: flex; justify-content: space-between; gap: 12px; }
+.totals div { display: grid; grid-template-columns: 1fr 56px; gap: 12px; }
+.totals strong { text-align: right; }
 .grand-total { color: #fbbf24; font-size: 1.15rem; }
+
+.score-reference {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid #374151;
+  color: #f9fafb;
+  font-variant-numeric: tabular-nums;
+}
+
+.reference-row {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.reference-label {
+  font-size: .78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.reference-cells {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+}
+
+.reference-cells span,
+.reference-cells strong {
+  min-width: 0;
+  padding: 3px 1px;
+  border: 2px solid #9ca3af;
+  border-radius: 7px;
+  background: #fff;
+  color: #111827;
+  font-size: clamp(.55rem, 2.2vw, .78rem);
+}
 
 dialog {
   border: 1px solid #4b5563;
@@ -128,8 +233,12 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
 
 @media (max-width: 430px) {
   main { padding-left: 6px; padding-right: 6px; }
-  .color-row { gap: 2px; }
+  .color-row {
+    grid-template-columns: repeat(11, minmax(0, 1fr)) 36px 30px;
+    gap: 2px;
+  }
   .number { border-radius: 6px; }
+  .number.lock { border-radius: 50%; }
   .summary { grid-template-columns: 1fr; }
   .totals { width: 100%; }
 }
