@@ -56,12 +56,12 @@ button.secondary { background: #374151; }
   aspect-ratio: 1;
   min-height: 0;
   padding: 0;
-  border: 2px solid rgba(255,255,255,.65);
+  border: 2px solid var(--row-color);
   border-radius: 8px;
-  background: var(--row-color);
-  color: white;
+  background: #fff;
+  color: #000;
   font-size: clamp(.72rem, 3.2vw, 1.05rem);
-  text-shadow: 0 1px 2px #000;
+  text-shadow: none;
 }
 
 .number.lock {
@@ -71,11 +71,10 @@ button.secondary { background: #374151; }
 }
 
 .number.marked {
-  background: #f9fafb;
-  color: #111827;
+  background: #fff;
+  color: #000;
   text-decoration: line-through;
-  text-shadow: none;
-  box-shadow: inset 0 0 0 3px var(--row-color);
+  box-shadow: inset 0 0 0 2px var(--row-color);
 }
 
 .row-score {
