@@ -7,6 +7,7 @@ const rows = [
 
 const storageKey = "qwixx-score-v1";
 const historyStorageKey = "qwixx-game-history-v1";
+const lockThreshold = 6;
 let state = loadState();
 let gameHistory = loadGameHistory();
 
@@ -50,8 +51,9 @@ function render() {
 
     const numbers = row.ascending ? [2,3,4,5,6,7,8,9,10,11,12] : [12,11,10,9,8,7,6,5,4,3,2];
     const marks = state.marks[rowIndex];
-    const numericMarks = marks.filter(mark => mark !== "lock");
+    const numericMarks = marks.filter(mark => mark !== "lock" && mark !== "blocked");
     const rowClosed = marks.includes("lock");
+    const rowBlocked = marks.includes("blocked");
     const markedIndices = numericMarks.map(mark => numbers.indexOf(mark)).filter(index => index >= 0);
     const rightmostMarkedIndex = markedIndices.length ? Math.max(...markedIndices) : -1;
     const terminalNumber = row.ascending ? 12 : 2;
@@ -61,12 +63,12 @@ function render() {
       button.type = "button";
       button.className = "number";
       if (state.marks[rowIndex].includes(number)) button.classList.add("marked");
-      if (!rowClosed && marks.includes(number) && numberIndex !== rightmostMarkedIndex) {
+      if (!(rowClosed || rowBlocked) && marks.includes(number) && numberIndex !== rightmostMarkedIndex) {
         button.classList.add("blocked-removal");
         button.disabled = true;
       }
       const terminalLocked = number === terminalNumber && numericMarks.length < 5 && !marks.includes(number);
-      if (rowClosed || terminalLocked || (rightmostMarkedIndex >= 0 && numberIndex < rightmostMarkedIndex && !marks.includes(number))) {
+      if (rowClosed || rowBlocked || terminalLocked || (rightmostMarkedIndex >= 0 && numberIndex < rightmostMarkedIndex && !marks.includes(number))) {
         button.classList.add("unavailable");
         button.disabled = true;
       }
@@ -80,15 +82,27 @@ function render() {
     lockButton.type = "button";
     lockButton.className = "number lock";
     if (rowClosed) lockButton.classList.add("marked");
-    if (!rowClosed && numericMarks.length < 5) {
+    if (!rowClosed && numericMarks.length < lockThreshold) {
       lockButton.classList.add("unavailable");
       lockButton.disabled = true;
     }
+    if (rowBlocked) lockButton.disabled = true;
     lockButton.textContent = "\u{1F512}";
     lockButton.setAttribute("aria-label", `${row.name} row lock`);
     lockButton.setAttribute("aria-pressed", String(rowClosed));
     lockButton.addEventListener("click", () => toggleLock(rowIndex));
     line.appendChild(lockButton);
+
+    const blockButton = document.createElement("button");
+    blockButton.type = "button";
+    blockButton.className = "number row-block";
+    if (rowBlocked || rowClosed) blockButton.classList.add("marked");
+    if (rowClosed) blockButton.disabled = true;
+    blockButton.textContent = "X";
+    blockButton.setAttribute("aria-label", `${row.name} row blocked`);
+    blockButton.setAttribute("aria-pressed", String(rowBlocked));
+    blockButton.addEventListener("click", () => toggleRowBlock(rowIndex));
+    line.appendChild(blockButton);
 
     const score = document.createElement("div");
     score.className = "row-score";
@@ -124,7 +138,8 @@ function toggleMark(rowIndex, number) {
   const row = rows[rowIndex];
   const numbers = row.ascending ? [2,3,4,5,6,7,8,9,10,11,12] : [12,11,10,9,8,7,6,5,4,3,2];
   const marks = state.marks[rowIndex];
-  const numericMarks = marks.filter(mark => mark !== "lock");
+  if (marks.includes("blocked")) return;
+  const numericMarks = marks.filter(mark => mark !== "lock" && mark !== "blocked");
   const terminalNumber = row.ascending ? 12 : 2;
   if (!marks.includes(number) && number === terminalNumber && numericMarks.length < 5) return;
   if (marks.includes(number)) {
@@ -144,11 +159,24 @@ function toggleMark(rowIndex, number) {
 
 function toggleLock(rowIndex) {
   const marks = state.marks[rowIndex];
-  const numericMarks = marks.filter(mark => mark !== "lock");
+  if (marks.includes("blocked")) return;
+  const numericMarks = marks.filter(mark => mark !== "lock" && mark !== "blocked");
   if (marks.includes("lock")) {
     state.marks[rowIndex] = marks.filter(mark => mark !== "lock");
-  } else if (numericMarks.length >= 5) {
+  } else if (numericMarks.length >= lockThreshold) {
     state.marks[rowIndex] = [...marks, "lock"];
+  }
+  saveState();
+  render();
+}
+
+function toggleRowBlock(rowIndex) {
+  const marks = state.marks[rowIndex];
+  if (marks.includes("lock")) return;
+  if (marks.includes("blocked")) {
+    state.marks[rowIndex] = marks.filter(mark => mark !== "blocked");
+  } else {
+    state.marks[rowIndex] = [...marks, "blocked"];
   }
   saveState();
   render();
@@ -173,7 +201,11 @@ function rowScore(count) {
 }
 
 function updateTotals() {
-  const colorTotal = state.marks.reduce((sum, marks) => sum + rowScore(marks.length), 0);
+  const colorTotal = state.marks.reduce((sum, marks) => {
+    const crossCount = marks.filter(mark => typeof mark === "number").length +
+      (marks.includes("lock") ? 1 : 0);
+    return sum + rowScore(crossCount);
+  }, 0);
   const penaltyTotal = state.penalties.length * 5;
   document.getElementById("color-total").textContent = colorTotal;
   document.getElementById("penalty-total").textContent = `-${penaltyTotal}`;

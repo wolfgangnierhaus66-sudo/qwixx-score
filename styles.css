@@ -57,7 +57,7 @@ button.secondary { background: #374151; }
 
 .color-row {
   display: grid;
-  grid-template-columns: repeat(11, minmax(0, 1fr)) 44px 36px;
+  grid-template-columns: repeat(11, minmax(0, 1fr)) 44px 36px 36px;
   gap: 3px;
   margin-bottom: 8px;
   align-items: center;
@@ -95,6 +95,28 @@ body.end-active .number:not(.lock) {
   border-color: #9ca3af;
   filter: grayscale(1) brightness(.45);
   opacity: 1;
+}
+
+.number.row-block {
+  border-radius: 50%;
+  border: 4px solid #dc2626;
+  background: #fff;
+  color: #dc2626;
+  font-size: 1rem;
+  font-weight: 800;
+  transform: translateX(6px);
+}
+
+.number.row-block.marked {
+  background: #d1d5db;
+  border-color: #9ca3af;
+  color: #777777;
+}
+
+.number.row-block.marked::before,
+.number.row-block.marked::after {
+  content: none;
+  display: none;
 }
 
 .number.marked {
@@ -155,14 +177,15 @@ body.end-active .number:not(.lock) {
 
 .penalty {
   position: relative;
-  width: 44px;
-  height: 44px;
+  flex: 1;
+  max-width: 44px;
+  aspect-ratio: 1;
   padding: 0;
   border: 3px solid #9ca3af;
   border-radius: 8px;
   background: #fff;
   color: #c2c2c2;
-  font-size: 1.08rem;
+  font-size: clamp(1.08rem, 4.8vw, 1.575rem);
   font-weight: 700;
 }
 
@@ -210,7 +233,7 @@ body.end-active .number:not(.lock) {
 }
 
 .game-history-title {
-  font-size: .78rem;
+  font-size: 1rem;
   font-weight: 700;
   color: #f9fafb;
 }
@@ -234,14 +257,14 @@ body.end-active .number:not(.lock) {
   border-radius: 7px;
   background: #fff;
   color: #111827;
-  font-size: clamp(.7rem, 2.5vw, 1rem);
+  font-size: clamp(.91rem, 3.25vw, 1.3rem);
   font-weight: 400;
   white-space: nowrap;
 }
 
 .game-history-results strong {
   min-height: 44px;
-  font-size: clamp(.7rem, 2.5vw, 1rem);
+  font-size: clamp(.91rem, 3.25vw, 1.3rem);
   font-weight: 800;
 }
 
@@ -314,7 +337,7 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
 @media (max-width: 430px) {
   main { padding-left: 6px; padding-right: 6px; }
   .color-row {
-    grid-template-columns: repeat(11, minmax(0, 1fr)) 36px 30px;
+    grid-template-columns: repeat(11, minmax(0, 1fr)) 36px 30px 30px;
     gap: 2px;
   }
   .number { border-radius: 6px; }
