@@ -333,6 +333,11 @@ dialog {
 
 dialog::backdrop { background: rgba(0,0,0,.7); }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.dialog-actions button {
+  min-width: 96px;
+  justify-content: center;
+  text-align: center;
+}
 
 @media (max-width: 430px) {
   main { padding-left: 6px; padding-right: 6px; }
