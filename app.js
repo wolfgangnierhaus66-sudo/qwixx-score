@@ -20,12 +20,8 @@ function saveState() {
 }
 
 function loadGameHistory() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(historyStorageKey));
-    return Array.isArray(saved) ? saved.slice(0, 10) : [];
-  } catch {
-    return [];
-  }
+  localStorage.removeItem(historyStorageKey);
+  return [];
 }
 
 function saveGameHistory() {
@@ -35,8 +31,11 @@ function saveGameHistory() {
 function renderGameHistory() {
   const resultBoxes = document.querySelectorAll("#game-history-results strong");
   resultBoxes.forEach((box, index) => {
+    if (box.id === "game-history-total") return;
     box.textContent = gameHistory[index] === undefined ? "" : gameHistory[index];
   });
+  document.getElementById("game-history-total").textContent =
+    gameHistory.reduce((sum, result) => sum + Number(result || 0), 0);
 }
 
 function render() {
@@ -197,7 +196,24 @@ document.getElementById("confirm-reset").addEventListener("click", () => {
   document.body.classList.remove("end-active");
   document.getElementById("end-button").classList.remove("active");
   document.getElementById("end-button").disabled = false;
+  document.getElementById("reset-button").hidden = true;
   saveState();
+  render();
+});
+
+document.getElementById("restart-button").addEventListener("click", () => {
+  document.getElementById("restart-dialog").showModal();
+});
+
+document.getElementById("confirm-restart").addEventListener("click", () => {
+  state = { marks: rows.map(() => []), penalties: [] };
+  gameHistory = [];
+  localStorage.removeItem(storageKey);
+  saveGameHistory();
+  document.body.classList.remove("end-active");
+  document.getElementById("end-button").classList.remove("active");
+  document.getElementById("end-button").disabled = false;
+  document.getElementById("reset-button").hidden = true;
   render();
 });
 
@@ -217,12 +233,14 @@ document.getElementById("confirm-end").addEventListener("click", () => {
   endButton.classList.add("active");
   endButton.disabled = true;
   document.body.classList.add("end-active");
+  document.getElementById("reset-button").hidden = false;
   render();
 });
 
 document.body.classList.remove("end-active");
 document.getElementById("end-button").classList.remove("active");
 document.getElementById("end-button").disabled = false;
+document.getElementById("reset-button").hidden = true;
 
 render();
 

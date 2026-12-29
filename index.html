@@ -14,7 +14,7 @@
   <main>
     <header>
       <h1>QUIXX</h1>
-      <button id="reset-button" type="button" class="secondary">Neues Spiel</button>
+      <button id="reset-button" type="button" class="secondary" hidden>Nächstes Spiel</button>
       <button id="end-button" type="button">ENDE</button>
     </header>
 
@@ -33,13 +33,19 @@
     </section>
 
     <section class="game-history" aria-label="Spielergebnisse">
+      <div class="game-history-title">Vorgänger Spiele</div>
       <div class="game-history-cells">
-        <span>Spiel 01</span><span>Spiel 02</span><span>Spiel 03</span><span>Spiel 04</span><span>Spiel 05</span>
-        <span>Spiel 06</span><span>Spiel 07</span><span>Spiel 08</span><span>Spiel 09</span><span>Spiel 10</span>
+        <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span>
+        <span>06</span><span>07</span><span>08</span><span>09</span><span>10</span>
+        <span class="history-total-label">Total</span>
       </div>
       <div class="game-history-results" id="game-history-results">
         <strong></strong><strong></strong><strong></strong><strong></strong><strong></strong>
         <strong></strong><strong></strong><strong></strong><strong></strong><strong></strong>
+        <strong id="game-history-total"></strong>
+      </div>
+      <div class="game-history-actions">
+        <button id="restart-button" type="button" class="secondary">Neustart</button>
       </div>
     </section>
 
@@ -81,6 +87,16 @@
     </form>
   </dialog>
 
-  <script src="app.js"></script>
+  <dialog id="restart-dialog">
+    <form method="dialog">
+      <h2>Neustart ?</h2>
+      <div class="dialog-actions">
+        <button id="confirm-restart" value="confirm">Ja</button>
+        <button value="cancel" class="secondary">Nein</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js?v=alte-spiele"></script>
 </body>
 </html>
