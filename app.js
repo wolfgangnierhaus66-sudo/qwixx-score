@@ -6,18 +6,37 @@ const rows = [
 ];
 
 const storageKey = "qwixx-score-v1";
+const historyStorageKey = "qwixx-game-history-v1";
 let state = loadState();
+let gameHistory = loadGameHistory();
 
 function loadState() {
-  try {
-    return JSON.parse(localStorage.getItem(storageKey)) || { marks: rows.map(() => []), penalties: [] };
-  } catch {
-    return { marks: rows.map(() => []), penalties: [] };
-  }
+  localStorage.removeItem(storageKey);
+  return { marks: rows.map(() => []), penalties: [] };
 }
 
 function saveState() {
   localStorage.setItem(storageKey, JSON.stringify(state));
+}
+
+function loadGameHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(historyStorageKey));
+    return Array.isArray(saved) ? saved.slice(0, 10) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveGameHistory() {
+  localStorage.setItem(historyStorageKey, JSON.stringify(gameHistory));
+}
+
+function renderGameHistory() {
+  const resultBoxes = document.querySelectorAll("#game-history-results strong");
+  resultBoxes.forEach((box, index) => {
+    box.textContent = gameHistory[index] === undefined ? "" : gameHistory[index];
+  });
 }
 
 function render() {
@@ -98,6 +117,8 @@ function render() {
   });
 
   updateTotals();
+  renderGameHistory();
+  applyEndState();
 }
 
 function toggleMark(rowIndex, number) {
@@ -160,15 +181,48 @@ function updateTotals() {
   document.getElementById("grand-total").textContent = colorTotal - penaltyTotal;
 }
 
+function applyEndState() {
+  const endActive = document.body.classList.contains("end-active");
+  document.querySelectorAll(".number, .penalty").forEach(button => {
+    if (endActive) button.disabled = true;
+  });
+}
+
 document.getElementById("reset-button").addEventListener("click", () => {
   document.getElementById("reset-dialog").showModal();
 });
 
 document.getElementById("confirm-reset").addEventListener("click", () => {
   state = { marks: rows.map(() => []), penalties: [] };
+  document.body.classList.remove("end-active");
+  document.getElementById("end-button").classList.remove("active");
+  document.getElementById("end-button").disabled = false;
   saveState();
   render();
 });
+
+document.getElementById("end-button").addEventListener("click", () => {
+  if (!document.getElementById("end-button").disabled) {
+    document.getElementById("end-dialog").showModal();
+  }
+});
+
+document.getElementById("confirm-end").addEventListener("click", () => {
+  const endButton = document.getElementById("end-button");
+  if (gameHistory.length === 10) {
+    gameHistory.shift();
+  }
+  gameHistory.push(Number(document.getElementById("grand-total").textContent));
+  saveGameHistory();
+  endButton.classList.add("active");
+  endButton.disabled = true;
+  document.body.classList.add("end-active");
+  render();
+});
+
+document.body.classList.remove("end-active");
+document.getElementById("end-button").classList.remove("active");
+document.getElementById("end-button").disabled = false;
 
 render();
 

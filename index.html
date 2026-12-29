@@ -15,19 +15,31 @@
     <header>
       <h1>QUIXX</h1>
       <button id="reset-button" type="button" class="secondary">Neues Spiel</button>
+      <button id="end-button" type="button">ENDE</button>
     </header>
 
     <section id="score-sheet" aria-label="QWIXX score sheet"></section>
 
     <section class="summary">
       <div class="penalties">
-        <h2>Fehlwurf</h2>
         <div id="penalty-buttons" class="penalty-buttons" aria-label="Fehlwurf"></div>
+        <h2>Fehlwurf</h2>
       </div>
       <div class="totals">
-        <div><span>Colors</span><strong id="color-total">0</strong></div>
+        <div><span>Farben</span><strong id="color-total">0</strong></div>
         <div><span>Fehlwurf</span><strong id="penalty-total">0</strong></div>
         <div class="grand-total"><span>Total</span><strong id="grand-total">0</strong></div>
+      </div>
+    </section>
+
+    <section class="game-history" aria-label="Spielergebnisse">
+      <div class="game-history-cells">
+        <span>Spiel 01</span><span>Spiel 02</span><span>Spiel 03</span><span>Spiel 04</span><span>Spiel 05</span>
+        <span>Spiel 06</span><span>Spiel 07</span><span>Spiel 08</span><span>Spiel 09</span><span>Spiel 10</span>
+      </div>
+      <div class="game-history-results" id="game-history-results">
+        <strong></strong><strong></strong><strong></strong><strong></strong><strong></strong>
+        <strong></strong><strong></strong><strong></strong><strong></strong><strong></strong>
       </div>
     </section>
 
@@ -51,11 +63,20 @@
 
   <dialog id="reset-dialog">
     <form method="dialog">
-      <h2>Neues Spiel?</h2>
-      <p>Das aktuelle Spiel wird gelöscht.</p>
+      <h2>Neu-Start ?</h2>
       <div class="dialog-actions">
-        <button value="cancel" class="secondary">Abbruch</button>
-        <button id="confirm-reset" value="confirm">Neues Spiel</button>
+        <button id="confirm-reset" value="confirm">Ja</button>
+        <button value="cancel" class="secondary">Nein</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="end-dialog">
+    <form method="dialog">
+      <h2>Spiel-ENDE ?</h2>
+      <div class="dialog-actions">
+        <button id="confirm-end" value="confirm">Ja</button>
+        <button value="cancel" class="secondary">Nein</button>
       </div>
     </form>
   </dialog>
