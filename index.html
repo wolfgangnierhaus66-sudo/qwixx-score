@@ -15,7 +15,7 @@
     <header>
       <h1>QUIXX</h1>
       <button id="reset-button" type="button" class="secondary" hidden>Nächstes Spiel</button>
-      <button id="end-button" type="button">ENDE</button>
+      <button id="end-button" type="button">Spiel beenden</button>
     </header>
 
     <section id="score-sheet" aria-label="QWIXX score sheet"></section>
@@ -33,7 +33,7 @@
     </section>
 
     <section class="game-history" aria-label="Spielergebnisse">
-      <div class="game-history-title">Vorgänger Spiele</div>
+      <div class="game-history-title">Einzel Spiele</div>
       <div class="game-history-cells">
         <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span>
         <span>06</span><span>07</span><span>08</span><span>09</span><span>10</span>
@@ -69,7 +69,7 @@
 
   <dialog id="reset-dialog">
     <form method="dialog">
-      <h2>Neu-Start ?</h2>
+      <h2>Nächstes Spiel ?</h2>
       <div class="dialog-actions">
         <button id="confirm-reset" value="confirm">Ja</button>
         <button value="cancel" class="secondary">Nein</button>
@@ -79,7 +79,7 @@
 
   <dialog id="end-dialog">
     <form method="dialog">
-      <h2>Spiel-ENDE ?</h2>
+      <h2>Spiel  beenden ?</h2>
       <div class="dialog-actions">
         <button id="confirm-end" value="confirm">Ja</button>
         <button value="cancel" class="secondary">Nein</button>
@@ -97,6 +97,15 @@
     </form>
   </dialog>
 
-  <script src="app.js?v=block-no-count"></script>
+  <dialog id="history-limit-dialog">
+    <form method="dialog">
+      <h2>10x Einzel Spiele erreicht<br><br>"Neustart" picken !</h2>
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary">Abbruch</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js?v=history-limit"></script>
 </body>
 </html>

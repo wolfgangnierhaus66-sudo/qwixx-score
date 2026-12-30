@@ -281,6 +281,11 @@ body.end-active .number:not(.lock) {
   margin-top: 6px;
 }
 
+#restart-button {
+  background: #2563eb;
+  color: #fff;
+}
+
 .score-reference {
   display: grid;
   gap: 6px;

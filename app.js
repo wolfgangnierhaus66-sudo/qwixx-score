@@ -82,7 +82,7 @@ function render() {
     lockButton.type = "button";
     lockButton.className = "number lock";
     if (rowClosed) lockButton.classList.add("marked");
-    if (!rowClosed && numericMarks.length < lockThreshold) {
+    if (!rowClosed && (rowBlocked || numericMarks.length < lockThreshold)) {
       lockButton.classList.add("unavailable");
       lockButton.disabled = true;
     }
@@ -228,6 +228,7 @@ document.getElementById("confirm-reset").addEventListener("click", () => {
   document.body.classList.remove("end-active");
   document.getElementById("end-button").classList.remove("active");
   document.getElementById("end-button").disabled = false;
+  document.getElementById("end-button").textContent = "Spiel beenden";
   document.getElementById("reset-button").hidden = true;
   saveState();
   render();
@@ -245,12 +246,30 @@ document.getElementById("confirm-restart").addEventListener("click", () => {
   document.body.classList.remove("end-active");
   document.getElementById("end-button").classList.remove("active");
   document.getElementById("end-button").disabled = false;
+  document.getElementById("end-button").textContent = "Spiel beenden";
   document.getElementById("reset-button").hidden = true;
   render();
 });
 
+function startNextGame() {
+  state = { marks: rows.map(() => []), penalties: [] };
+  document.body.classList.remove("end-active");
+  document.getElementById("end-button").classList.remove("active");
+  document.getElementById("end-button").disabled = false;
+  document.getElementById("end-button").textContent = "Spiel beenden";
+  saveState();
+  render();
+}
+
 document.getElementById("end-button").addEventListener("click", () => {
-  if (!document.getElementById("end-button").disabled) {
+  const endButton = document.getElementById("end-button");
+  if (document.body.classList.contains("end-active")) {
+    if (gameHistory.length >= 10) {
+      document.getElementById("history-limit-dialog").showModal();
+    } else {
+      startNextGame();
+    }
+  } else if (!endButton.disabled) {
     document.getElementById("end-dialog").showModal();
   }
 });
@@ -263,15 +282,16 @@ document.getElementById("confirm-end").addEventListener("click", () => {
   gameHistory.push(Number(document.getElementById("grand-total").textContent));
   saveGameHistory();
   endButton.classList.add("active");
-  endButton.disabled = true;
+  endButton.disabled = false;
+  endButton.textContent = "Nächstes Spiel";
   document.body.classList.add("end-active");
-  document.getElementById("reset-button").hidden = false;
   render();
 });
 
 document.body.classList.remove("end-active");
 document.getElementById("end-button").classList.remove("active");
 document.getElementById("end-button").disabled = false;
+document.getElementById("end-button").textContent = "Spiel beenden";
 document.getElementById("reset-button").hidden = true;
 
 render();
