@@ -1,4 +1,4 @@
-const cacheName = "qwixx-score-v18-restart-limit-pulse";
+const cacheName = "qwixx-score-v19-lock-toast";
 const assets = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest"];
 
 self.addEventListener("install", event => {

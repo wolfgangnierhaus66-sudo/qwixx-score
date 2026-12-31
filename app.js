@@ -168,6 +168,7 @@ function toggleLock(rowIndex) {
     state.marks[rowIndex] = marks.filter(mark => mark !== "lock");
   } else if (numericMarks.length >= lockThreshold) {
     state.marks[rowIndex] = [...marks, "lock"];
+    showToast("Farbe geschlossen", rowIndex);
   }
   saveState();
   render();
@@ -225,7 +226,7 @@ function showToast(message, rowIndex) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     toast.hidden = true;
-  }, 1000);
+  }, 1500);
 }
 
 function updateTotals() {
