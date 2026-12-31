@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="styles.css?v=numbers-1.5">
 </head>
 <body>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>Farbe geschlossen</div>
   <main>
     <header>
       <h1>QUIXX</h1>
@@ -24,6 +25,10 @@
       <div class="penalties">
         <div id="penalty-buttons" class="penalty-buttons" aria-label="Fehlwurf"></div>
         <h2>Fehlwurf</h2>
+      </div>
+      <div class="game-summary">
+        <div><span>Spiele :</span><strong id="games-count">0</strong></div>
+        <div><span>Total :</span><strong id="games-total">0</strong></div>
       </div>
       <div class="totals">
         <div><span>Farben</span><strong id="color-total">0</strong></div>
@@ -106,6 +111,6 @@
     </form>
   </dialog>
 
-  <script src="app.js?v=history-limit"></script>
+  <script src="app.js?v=restart-limit-pulse"></script>
 </body>
 </html>

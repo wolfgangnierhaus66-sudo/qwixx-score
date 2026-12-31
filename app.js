@@ -35,8 +35,11 @@ function renderGameHistory() {
     if (box.id === "game-history-total") return;
     box.textContent = gameHistory[index] === undefined ? "" : gameHistory[index];
   });
-  document.getElementById("game-history-total").textContent =
-    gameHistory.reduce((sum, result) => sum + Number(result || 0), 0);
+  const historyTotal = gameHistory.reduce((sum, result) => sum + Number(result || 0), 0);
+  document.getElementById("game-history-total").textContent = historyTotal;
+  document.getElementById("games-count").textContent = gameHistory.length;
+  document.getElementById("games-total").textContent = historyTotal;
+  document.getElementById("restart-button").classList.toggle("limit-reached", gameHistory.length >= 10);
 }
 
 function render() {
@@ -177,6 +180,7 @@ function toggleRowBlock(rowIndex) {
     state.marks[rowIndex] = marks.filter(mark => mark !== "blocked");
   } else {
     state.marks[rowIndex] = [...marks, "blocked"];
+    showToast("Farbe geschlossen", rowIndex);
   }
   saveState();
   render();
@@ -198,6 +202,30 @@ function togglePenalty(index) {
 
 function rowScore(count) {
   return [0,1,3,6,10,15,21,28,36,45,55,66,78][count] || 0;
+}
+
+let toastTimer;
+
+function showToast(message, rowIndex) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.style.backgroundColor = rows[rowIndex].color;
+  toast.style.color = "#000";
+
+  const rowElement = document.querySelectorAll(".color-row")[rowIndex];
+  if (rowElement) {
+    const rect = rowElement.getBoundingClientRect();
+    toast.style.position = "fixed";
+    toast.style.left = "50%";
+    toast.style.top = `${rect.top + rect.height / 2}px`;
+    toast.style.transform = "translate(-50%, -50%)";
+  }
+
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.hidden = true;
+  }, 1000);
 }
 
 function updateTotals() {

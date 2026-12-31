@@ -40,6 +40,15 @@ header #end-button.active {
   background: #dc2626;
 }
 
+header #end-button.active {
+  animation: next-game-pulse 2s ease-in-out infinite;
+}
+
+@keyframes next-game-pulse {
+  0%, 100% { background: #dc2626; }
+  50% { background: #8f1d1d; }
+}
+
 button {
   border: 0;
   border-radius: 10px;
@@ -166,11 +175,34 @@ body.end-active .number:not(.lock) {
 
 .summary {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 12px;
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid #374151;
+}
+
+.game-summary {
+  display: grid;
+  align-content: center;
+  justify-self: center;
+  gap: 5px;
+  min-width: 116px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #2563eb;
+  font-weight: 800;
+}
+
+.game-summary div {
+  display: grid;
+  grid-template-columns: 1fr 56px;
+  gap: 8px;
+}
+
+.game-summary strong {
+  text-align: right;
+  color: #2563eb;
 }
 
 .penalty-buttons { display: flex; gap: 6px; }
@@ -266,6 +298,7 @@ body.end-active .number:not(.lock) {
   min-height: 44px;
   font-size: clamp(.91rem, 3.25vw, 1.3rem);
   font-weight: 800;
+  color: #2563eb;
 }
 
 .game-history-cells .history-total-label,
@@ -286,6 +319,10 @@ body.end-active .number:not(.lock) {
   color: #fff;
 }
 
+#restart-button.limit-reached {
+  animation: next-game-pulse 2s ease-in-out infinite;
+}
+
 .score-reference {
   display: grid;
   gap: 6px;
@@ -304,7 +341,7 @@ body.end-active .number:not(.lock) {
 }
 
 .reference-label {
-  font-size: .78rem;
+  font-size: 1.014rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -324,7 +361,7 @@ body.end-active .number:not(.lock) {
   border-radius: 7px;
   background: #fff;
   color: #111827;
-  font-size: clamp(.55rem, 2.2vw, .78rem);
+  font-size: clamp(.715rem, 2.86vw, 1.014rem);
 }
 
 dialog {
@@ -344,6 +381,23 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
   text-align: center;
 }
 
+.toast {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 1000;
+  transform: translate(-50%, -50%);
+  min-width: 220px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 6px solid #00ffff;
+  background: #dc2626;
+  color: #000;
+  text-align: center;
+  font-weight: 800;
+  box-shadow: 0 6px 20px rgba(0,0,0,.35);
+}
+
 @media (max-width: 430px) {
   main { padding-left: 6px; padding-right: 6px; }
   .color-row {
@@ -352,6 +406,7 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
   }
   .number { border-radius: 6px; }
   .number.lock { border-radius: 50%; }
-  .summary { grid-template-columns: 1fr; }
+  .summary { grid-template-columns: 1fr auto; }
+  .game-summary { grid-column: 1 / -1; width: 100%; }
   .totals { width: 100%; }
 }
