@@ -415,12 +415,39 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
 @media (max-width: 430px) {
   main { padding-left: 6px; padding-right: 6px; }
   .color-row {
-    grid-template-columns: repeat(11, minmax(0, 1fr)) 36px 30px 30px;
+    grid-template-columns: repeat(11, minmax(20px, 1fr)) 30px 26px 26px;
     gap: 2px;
+    width: 100%;
   }
-  .number { border-radius: 6px; }
-  .number.lock { border-radius: 50%; }
+  .number {
+    width: 100%;
+    min-width: 0;
+    border-width: 3px;
+    border-radius: 6px;
+  }
+  .number.lock {
+    border-radius: 50%;
+    border-width: 3px;
+    transform: translateX(3px);
+  }
+  .number.row-block {
+    border-width: 3px;
+    transform: translateX(3px);
+  }
   .summary { grid-template-columns: 1fr auto; }
   .game-summary { grid-column: 1 / -1; width: 100%; }
   .totals { width: 100%; }
+  .penalty-buttons { gap: 3px; }
+  .penalty {
+    width: 40px;
+    height: 40px;
+  }
+  .game-history-cells,
+  .game-history-results {
+    gap: 1px;
+  }
+  .game-history-cells span,
+  .game-history-results strong {
+    padding: 2px 0;
+  }
 }
