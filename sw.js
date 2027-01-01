@@ -1,4 +1,4 @@
-const cacheName = "qwixx-score-v19-lock-toast";
+const cacheName = "qwixx-score-v28-fehlwurf-heading";
 const assets = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest"];
 
 self.addEventListener("install", event => {

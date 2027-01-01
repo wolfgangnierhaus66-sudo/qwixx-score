@@ -23,8 +23,8 @@
 
     <section class="summary">
       <div class="penalties">
-        <div id="penalty-buttons" class="penalty-buttons" aria-label="Fehlwurf"></div>
         <h2>Fehlwurf</h2>
+        <div id="penalty-buttons" class="penalty-buttons" aria-label="Fehlwurf"></div>
       </div>
       <div class="game-summary">
         <div><span>Spiele :</span><strong id="games-count">0</strong></div>
@@ -38,7 +38,7 @@
     </section>
 
     <section class="game-history" aria-label="Spielergebnisse">
-      <div class="game-history-title">Einzel Spiele</div>
+      <div class="game-history-title">Spiele Verlauf</div>
       <div class="game-history-cells">
         <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span>
         <span>06</span><span>07</span><span>08</span><span>09</span><span>10</span>
@@ -49,9 +49,7 @@
         <strong></strong><strong></strong><strong></strong><strong></strong><strong></strong>
         <strong id="game-history-total"></strong>
       </div>
-      <div class="game-history-actions">
-        <button id="restart-button" type="button" class="secondary">Neustart</button>
-      </div>
+      <div class="game-history-actions" aria-hidden="true"></div>
     </section>
 
     <section class="score-reference" aria-label="Auswertungsübersicht">
@@ -69,6 +67,10 @@
           <strong>28</strong><strong>36</strong><strong>45</strong><strong>55</strong><strong>66</strong><strong>78</strong>
         </div>
       </div>
+    </section>
+
+    <section class="footer-restart">
+      <button id="footer-restart-button" type="button">Neustart</button>
     </section>
   </main>
 
@@ -97,20 +99,21 @@
       <h2>Neustart ?</h2>
       <div class="dialog-actions">
         <button id="confirm-restart" value="confirm">Ja</button>
-        <button value="cancel" class="secondary">Nein</button>
-      </div>
-    </form>
-  </dialog>
-
-  <dialog id="history-limit-dialog">
-    <form method="dialog">
-      <h2>10x Einzel Spiele erreicht<br><br>"Neustart" picken !</h2>
-      <div class="dialog-actions">
         <button value="cancel" class="secondary">Abbruch</button>
       </div>
     </form>
   </dialog>
 
-  <script src="app.js?v=lock-toast"></script>
+  <dialog id="upper-restart-dialog">
+    <form method="dialog">
+      <h2>10x Spiele erreicht<br><br>Neustart ?</h2>
+      <div class="dialog-actions">
+        <button id="confirm-upper-restart" value="confirm">Ja</button>
+        <button value="cancel" class="secondary">Abbruch</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js?v=fehlwurf-heading"></script>
 </body>
 </html>
