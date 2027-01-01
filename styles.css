@@ -41,12 +41,21 @@ header #end-button.active {
 }
 
 header #end-button.active {
-  animation: next-game-pulse 2s ease-in-out infinite;
+  animation: next-game-pulse 1s ease-in-out infinite;
 }
 
 @keyframes next-game-pulse {
   0%, 100% { background: #dc2626; }
   50% { background: #8f1d1d; }
+}
+
+header #end-button.neustart-limit {
+  animation: neustart-limit-pulse 1s ease-in-out infinite;
+}
+
+@keyframes neustart-limit-pulse {
+  0%, 100% { background: #f97316; }
+  50% { background: #9a3412; }
 }
 
 button {
@@ -102,7 +111,7 @@ body.end-active .number:not(.lock) {
 .number.lock.unavailable {
   /* Render the inactive lock as a neutral/black glyph. */
   border-color: #9ca3af;
-  filter: grayscale(1) brightness(.45);
+  filter: grayscale(1) brightness(.75);
   opacity: 1;
 }
 
@@ -131,7 +140,7 @@ body.end-active .number:not(.lock) {
 .number.marked {
   /* A marked tile keeps its normal face and draws an X above the number. */
   background: #fff;
-  color: #000;
+  color: #c2c2c2;
   text-decoration: none;
   box-shadow: none;
   overflow: hidden;
@@ -190,7 +199,7 @@ body.end-active .number:not(.lock) {
   min-width: 116px;
   text-align: right;
   font-variant-numeric: tabular-nums;
-  color: #2563eb;
+  color: #00ffff;
   font-weight: 800;
 }
 
@@ -202,7 +211,7 @@ body.end-active .number:not(.lock) {
 
 .game-summary strong {
   text-align: right;
-  color: #2563eb;
+  color: #00ffff;
 }
 
 .penalty-buttons { display: flex; gap: 6px; }
@@ -312,15 +321,7 @@ body.end-active .number:not(.lock) {
   display: flex;
   justify-content: flex-end;
   margin-top: 6px;
-}
-
-#restart-button {
-  background: #2563eb;
-  color: #fff;
-}
-
-#restart-button.limit-reached {
-  animation: next-game-pulse 2s ease-in-out infinite;
+  min-height: 44px;
 }
 
 .score-reference {
@@ -362,6 +363,19 @@ body.end-active .number:not(.lock) {
   background: #fff;
   color: #111827;
   font-size: clamp(.715rem, 2.86vw, 1.014rem);
+}
+
+.footer-restart {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #374151;
+}
+
+#footer-restart-button {
+  background: #2563eb;
+  color: #fff;
 }
 
 dialog {

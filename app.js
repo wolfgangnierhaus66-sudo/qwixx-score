@@ -67,7 +67,7 @@ function render() {
       button.className = "number";
       if (state.marks[rowIndex].includes(number)) button.classList.add("marked");
       if (!(rowClosed || rowBlocked) && marks.includes(number) && numberIndex !== rightmostMarkedIndex) {
-        button.classList.add("blocked-removal");
+        button.classList.add("blocked-removal", "unavailable");
         button.disabled = true;
       }
       const terminalLocked = number === terminalNumber && numericMarks.length < 5 && !marks.includes(number);
@@ -256,6 +256,7 @@ document.getElementById("confirm-reset").addEventListener("click", () => {
   state = { marks: rows.map(() => []), penalties: [] };
   document.body.classList.remove("end-active");
   document.getElementById("end-button").classList.remove("active");
+  document.getElementById("end-button").classList.remove("neustart-limit");
   document.getElementById("end-button").disabled = false;
   document.getElementById("end-button").textContent = "Spiel beenden";
   document.getElementById("reset-button").hidden = true;
@@ -263,27 +264,32 @@ document.getElementById("confirm-reset").addEventListener("click", () => {
   render();
 });
 
-document.getElementById("restart-button").addEventListener("click", () => {
+document.getElementById("footer-restart-button").addEventListener("click", () => {
   document.getElementById("restart-dialog").showModal();
 });
 
-document.getElementById("confirm-restart").addEventListener("click", () => {
+function resetCompleteGame() {
   state = { marks: rows.map(() => []), penalties: [] };
   gameHistory = [];
   localStorage.removeItem(storageKey);
   saveGameHistory();
   document.body.classList.remove("end-active");
   document.getElementById("end-button").classList.remove("active");
+  document.getElementById("end-button").classList.remove("neustart-limit");
   document.getElementById("end-button").disabled = false;
   document.getElementById("end-button").textContent = "Spiel beenden";
   document.getElementById("reset-button").hidden = true;
   render();
-});
+}
+
+document.getElementById("confirm-restart").addEventListener("click", resetCompleteGame);
+document.getElementById("confirm-upper-restart").addEventListener("click", resetCompleteGame);
 
 function startNextGame() {
   state = { marks: rows.map(() => []), penalties: [] };
   document.body.classList.remove("end-active");
   document.getElementById("end-button").classList.remove("active");
+  document.getElementById("end-button").classList.remove("neustart-limit");
   document.getElementById("end-button").disabled = false;
   document.getElementById("end-button").textContent = "Spiel beenden";
   saveState();
@@ -294,7 +300,7 @@ document.getElementById("end-button").addEventListener("click", () => {
   const endButton = document.getElementById("end-button");
   if (document.body.classList.contains("end-active")) {
     if (gameHistory.length >= 10) {
-      document.getElementById("history-limit-dialog").showModal();
+      document.getElementById("upper-restart-dialog").showModal();
     } else {
       startNextGame();
     }
@@ -312,7 +318,8 @@ document.getElementById("confirm-end").addEventListener("click", () => {
   saveGameHistory();
   endButton.classList.add("active");
   endButton.disabled = false;
-  endButton.textContent = "Nächstes Spiel";
+  endButton.textContent = gameHistory.length >= 10 ? "Neustart" : "Nächstes Spiel";
+  endButton.classList.toggle("neustart-limit", gameHistory.length >= 10);
   document.body.classList.add("end-active");
   render();
 });
